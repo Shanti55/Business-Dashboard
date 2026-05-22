@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: business-dashboard-api
+    env: node
+    buildCommand: npm install && npx prisma db push
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        value: file:./prisma/prod.db
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_URL
+        sync: false
